@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Performance Prediction</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body{background:#f3f6f4;color:#17302a}
+.navbar{background:#1f4d3f}
+.btn-primary{background:#1f4d3f;border-color:#1f4d3f}
+.panel{background:#fff;border:1px solid #d5dfda;border-radius:6px;padding:1.25rem}
+#log{height:220px;overflow-y:auto;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-dark"><div class="container">
+  <a class="navbar-brand" href="/">Student Performance</a>
+  <div class="d-flex gap-3">
+    <a class="link-light" href="/">Students</a>
+    <a class="link-light" href="/dashboard">Dashboard</a>
+    <a class="link-light" href="/about">About</a>
+  </div>
+</div></nav>
+<main class="container my-4">{% block content %}{% endblock %}</main>
+<div class="container mb-4"><div class="panel">
+  <h2 class="h5">Ask the study assistant</h2>
+  <div id="log" class="border rounded p-2 mb-2">Try: Why was S002 predicted to fail?</div>
+  <form id="chat" class="input-group">
+    <input id="msg" class="form-control" placeholder="How can I improve my attendance?" aria-label="Your question" required>
+    <button class="btn btn-primary">Ask</button>
+  </form>
+</div></div>
+<script>
+document.getElementById("chat").addEventListener("submit", async e => {
+  e.preventDefault();
+  const box = document.getElementById("msg"), log = document.getElementById("log");
+  const message = box.value;
+  box.value = "";
+  log.textContent += "\n\nYou: " + message;
+  try {
+    const res = await fetch("/chat", {method: "POST", headers: {"Content-Type": "application/json"},
+                                      body: JSON.stringify({message})});
+    log.textContent += "\nAssistant: " + (await res.json()).reply;
+  } catch {
+    log.textContent += "\nCould not reach the server. Try again.";
+  }
+  log.scrollTop = log.scrollHeight;
+});
+</script>
+</body>
+</html>

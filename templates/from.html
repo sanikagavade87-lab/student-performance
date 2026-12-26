@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ 'Edit student' if sid else 'Add student' }}</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" class="panel row g-3 mx-0">
+  <div class="col-md-6"><label class="form-label" for="roll">Roll number</label><input class="form-control" id="roll" name="roll" value="{{ s.roll }}" required></div>
+  <div class="col-md-6"><label class="form-label" for="name">Student name</label><input class="form-control" id="name" name="name" value="{{ s.name }}" required></div>
+  {% for key, label, low, high, target, tip in fields %}
+  <div class="col-md-6"><label class="form-label" for="{{ key }}">{{ label }}</label>
+    <input class="form-control" type="number" step="any" min="{{ low }}" max="{{ high }}" id="{{ key }}" name="{{ key }}" value="{{ s[key] }}" required></div>
+  {% endfor %}
+  <div class="col-12"><button class="btn btn-primary">Save and predict</button> <a class="btn btn-link" href="/">Cancel</a></div>
+</form>
+{% endblock %}
